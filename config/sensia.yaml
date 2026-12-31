@@ -1,0 +1,27 @@
+# Sensia v1.0 — central configuration (template, no secrets)
+# Live connections require a real endpoint + key supplied via environment / GitHub Secrets.
+model:
+  name: Sensia
+  version: "1.0"
+  organization: SensiaAi
+  repository: https://github.com/SensiaAi/sensia
+  status: configured-not-connected
+inference:
+  base_url_env: SENSIA_BASE_URL
+  api_key_env: SENSIA_API_KEY
+  default_model_env: SENSIA_DEFAULT_MODEL
+tools:
+  dify:        { repo: sensia-integrations, path: dify,        endpoint_env: DIFY_BASE_URL,        api_key_env: DIFY_API_KEY }
+  langgraph:   { repo: sensia-integrations, path: langgraph,   endpoint_env: LANGGRAPH_BASE_URL,   api_key_env: LANGGRAPH_API_KEY }
+  n8n:         { repo: sensia-integrations, path: n8n,         endpoint_env: N8N_BASE_URL,         api_key_env: N8N_API_KEY }
+  flowise:     { repo: sensia-integrations, path: flowise,     endpoint_env: FLOWISE_BASE_URL,     api_key_env: FLOWISE_API_KEY }
+  open_webui:  { repo: sensia-integrations, path: open-webui,  endpoint_env: OPEN_WEBUI_BASE_URL,  api_key_env: OPEN_WEBUI_API_KEY }
+model_families:
+  - qwen
+  - llama
+  - mistral
+  - gemma
+  - deepseek
+  - phi
+mechanisms:
+  bayan: { repo: bayan, config: config/bayan.yaml }
